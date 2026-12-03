@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Хисрав Сохтмон | ЖК Камоли Хучанди</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #d97706;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 70px; /* Отступ для нижней панели */
+            overflow-x: hidden;
+        }
+
+        /* --- Шапка сайта --- */
+        header {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(30, 58, 138, 0.7), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        .location-badge {
+            background: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* --- Общие секции --- */
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Калькулятор и 3D Симулятор --- */
+        .simulator-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media(min-width: 768px) {
+            .simulator-container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .calc-card { flex: 1; }
+            .three-d-view { flex: 1; }
+        }
+
+        .calc-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            background: white;
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .price-display span {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .price-display strong {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* --- 3D CSS Здание --- */
+        .three-d-view {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            padding: 20px;
+            perspective: 1200px;
+        }
+
+        .building-3d {
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(60deg) rotateZ(-45deg);
+            transition: transform 0.5s ease;
+        }
+
+        .floor {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--primary);
+            left: 50%;
+            top: 50%;
+            margin-left: -100px;
+            margin-top: -100px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1) inset;
+        }
+
+        .floor:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateZ(var(--z)) translateY(-10px);
+        }
+
+        .floor.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Настройка этажей по Z-оси */
+        .floor[data-floor="1"] { --z: 0px; }
+        .floor[data-floor="2"] { --z: 30px; }
+        .floor[data-floor="3"] { --z: 60px; }
+        .floor[data-floor="4"] { --z: 90px; }
+        .floor[data-floor="5"] { --z: 120px; }
+        .floor[data-floor="6"] { --z: 150px; }
+        .floor[data-floor="7"] { --z: 180px; }
+        .floor[data-floor="8"] { --z: 210px; }
+        .floor[data-floor="9"] { --z: 240px; }
+        .floor[data-floor="10"] { --z: 270px; }
+
+        /* Применяем трансформацию */
+        .floor { transform: translateZ(var(--z)); }
+
+        /* --- Галерея чертежей --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover { transform: translateY(-5px); }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px 10px 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Модальное окно для чертежей */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* --- Нижняя навигация --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 999;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: 0.3s;
+            cursor: pointer;
+            padding: 5px 15px;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--primary);
+        }
+
+        /* Скрытие секций для навигации */
+        .page-section { display: none; animation: fadeIn 0.5s; }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Дополнительные стили для контактов */
+        .contact-info {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .contact-info i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .contact-info p { margin-bottom: 15px; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Главная страница -->
+    <div id="home" class="page-section active">
+        <header>
+            <div class="location-badge"><i class="fas fa-map-marker-alt"></i> нохияи Чайхун, к. Камоли Хучанди</div>
+            <h1>Хисрав Сохтмон</h1>
+            <p>Современный жилой комплекс с коммерческими помещениями. Блоки А, Б, В. Лифты и лестницы.</p>
+        </header>
+
+        <section>
+            <h2 class="section-title">О проекте</h2>
+            <div class="calc-card" style="text-align: center;">
+                <p style="margin-bottom: 15px; line-height: 1.6;">Уютный жилой комплекс в вилояти Хатлон. В наличии 3 блока (А, Б, В).<br>
+                <b>1-2 этажи:</b> Коммерческие помещения (магазины) по 5 помещений на этаже.<br>
+                <b>3-9 этажи:</b> Жилые квартиры (по 8 квартир на этаже).<br>
+                <b>10 этаж:</b> Специальные предложения.</p>
+                <button onclick="switchTab('calc')" style="background: var(--accent); color: white; border: none; padding: 15px 30px; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%;">
+                    Перейти к расчету стоимости
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Калькулятор и 3D симулятор -->
+    <div id="calc" class="page-section">
+        <section>
+            <h2 class="section-title">Выбор и расчет</h2>
+            <div class="simulator-container">
+                <!-- Левая часть: Калькулятор -->
+                <div class="calc-card">
+                    <div class="form-group">
+                        <label>Выберите Блок</label>
+                        <select id="blockSelect" class="form-control" onchange="calculate()">
+                            <option value="A">Блок А</option>
+                            <option value="B">Блок Б</option>
+                            <option value="C">Блок В</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Выберите Этаж</label>
+                        <select id="floorSelect" class="form-control" onchange="updateApartments()">
+                            <!-- Заполняется через JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="unitLabel">Выберите Квартиру</label>
+                        <select id="apartmentSelect" class="form-control" onchange="calculate()">
+                            <!-- Заполняется через JS -->
+                        </select>
+                    </div>
+
+                    <div class="price-display">
+                        <span>Итоговая стоимость:</span>
+                        <strong id="totalPrice">0</strong> сомони
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: #64748b;">
+                        * Цены указаны согласно прайс-листу Блока А. Для Б и В уточняйте у менеджера.
+                    </p>
+                </div>
+
+                <!-- Правая часть: 3D Симулятор -->
+                <div class="three-d-view">
+                    <div class="building-3d" id="building3d">
+                        <!-- Этажи генерируются через JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Чертежи -->
+    <div id="gallery" class="page-section">
+        <section>
+            <h2 class="section-title">Планировки и Чертежи</h2>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Планировка этажа">
+                    <div class="overlay">Планировка 3-9 этажей (2D)</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="3D Планировка">
+                    <div class="overlay">3D Визуализация квартир</div>
+                </div>
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Фасад">
+                    <div class="overlay">Фасад здания</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Контакты -->
+    <div id="contacts" class="page-section">
+        <section>
+            <h2 class="section-title">Связаться с нами</h2>
+            <div class="contact-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <p><b>Адрес:</b><br>вилояти Хатлон, нохияи Чайхун,<br>кучаи Камоли Хучанди</p>
+                
+                <i class="fas fa-phone-alt"></i>
+                <p><b>Телефон:</b><br>+992 (XX) XXX-XX-XX</p>
+                
+                <i class="fas fa-clock"></i>
+                <p><b>Режим работы:</b><br>Пн-Сб с 8:00 до 18:00</p>
+                
+                <button style="background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 10px; font-size: 1.1rem; font-weight: bold; margin-top: 10px; width: 100%;">
+                    Заказать звонок
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Модальное окно для картинок -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" src="" alt="Планировка">
+    </div>
+
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('calc', this)">
+            <i class="fas fa-calculator"></i>
+            <span>Расчет</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('gallery', this)">
+            <i class="fas fa-drafting-compass"></i>
+            <span>Чертежи</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('contacts', this)">
+            <i class="fas fa-phone"></i>
+            <span>Контакты</span>
+        </a>
+    </nav>
+
+    <script>
+        // --- Данные ---
+        // Цены за 1 м2 по этажам (Блок А)
+        const prices = {
+            1: 12000, 2: 12000, 3: 6400, 4: 6200, 
+            5: 6000, 6: 5800, 7: 5600, 8: 5400, 
+            9: 5200, 10: 12000
+        };
+
+        // Площади квартир (3-9 этажи)
+        const apartments = {
+            1: { size: 47.00, name: "Кв. №1" },
+            2: { size: 69.30, name: "Кв. №2" },
+            3: { size: 70.50, name: "Кв. №3" },
+            4: { size: 49.80, name: "Кв. №4" },
+            5: { size: 49.80, name: "Кв. №5" },
+            6: { size: 70.50, name: "Кв. №6" },
+            7: { size: 69.30, name: "Кв. №7" },
+            8: { size: 66.50, name: "Кв. №8" }
+        };
+
+        // Площади магазинов (1-2 этажи) - предположительные для калькулятора
+        const shops = {
+            1: { size: 50.00, name: "Магазин 1" },
+            2: { size: 60.00, name: "Магазин 2" },
+            3: { size: 45.00, name: "Магазин 3" },
+            4: { size: 55.00, name: "Магазин 4" },
+            5: { size: 70.00, name: "Магазин 5" }
+        };
+
+        // --- Инициализация при загрузке ---
+        document.addEventListener("DOMContentLoaded", () => {
+            initFloorSelect();
+            init3DBuilding();
+            updateApartments(); // Первичное заполнение
+        });
+
+        // Заполняем выпадающий список этажей
+        function initFloorSelect() {
+            const floorSelect = document.getElementById("floorSelect");
+            // Генерируем с 10 по 1 (чтобы 10 был сверху)
+            for (let i = 10; i >= 1; i--) {
+                let option = document.createElement("option");
+                option.value = i;
+                option.text = `Этаж ${i}` + (i <= 2 ? " (Коммерция)" : "");
+                floorSelect.appendChild(option);
+            }
+            // По умолчанию выбираем 3-й этаж
+            floorSelect.value = "3";
+        }
+
+        // Генерация 3D здания на CSS
+        function init3DBuilding() {
+            const building = document.getElementById("building3d");
+            for (let i = 1; i <= 10; i++) {
+                let floorDiv = document.createElement("div");
+                floorDiv.className = "floor";
+                floorDiv.setAttribute("data-floor", i);
+                floorDiv.innerText = i === 10 ? "10" : i;
+                // Смещение для визуального эффекта
+                floorDiv.style.setProperty('--z', (i * 30) + 'px'); 
+                
+                floorDiv.onclick = function() {
+                    document.getElementById("floorSelect").value = i;
+                    document.querySelectorAll('.floor').forEach(f => f.classList.remove('active'));
+                    this.classList.add('active');
+                    updateApartments();
+                };
+                building.appendChild(floorDiv);
+            }
+        }
+
+        // Обновление списка помещений в зависимости от этажа
+        function updateApartments() {
+            const floor = parseInt(document.getElementById("floorSelect").value);
+            const aptSelect = document.getElementById("apartmentSelect");
+            const unitLabel = document.getElementById("unitLabel");
+            
+            aptSelect.innerHTML = ""; // Очистка
+
+            if (floor === 1 || floor === 2) {
+                unitLabel.innerText = "Выберите Помещение (Магазин)";
+                for (let key in shops) {
+                    let opt = document.createElement("option");
+                    opt.value = key;
+                    opt.text = `${shops[key].name} - ${shops[key].size} м²`;
+                    aptSelect.appendChild(opt);
+                }
+            } else {
+                unitLabel.innerText = "Выберите Квартиру";
+                for (let key in apartments) {
+                    let opt = document.createElement("option");
+                    opt.value = key;
+                    opt.text = `${apartments[key].name} - ${apartments[key].size} м²`;
+                    aptSelect.appendChild(opt);
+                }
+            }
+
+            // Подсвечиваем этаж в 3D
+            document.querySelectorAll('.floor').forEach(f => f.classList.remove('active'));
+            let activeFloor = document.querySelector(`.floor[data-floor="${floor}"]`);
+            if(activeFloor) activeFloor.classList.add('active');
+
+            calculate(); // Пересчитываем цену
+        }
+
+        // Логика расчета стоимости
+        function calculate() {
+            const floor = parseInt(document.getElementById("floorSelect").value);
+            const aptId = parseInt(document.getElementById("apartmentSelect").value);
+            const pricePerSqm = prices[floor] || 0;
+            
+            let area = 0;
+            if (floor === 1 || floor === 2) {
+                area = shops[aptId] ? shops[aptId].size : 0;
+            } else {
+                area = apartments[aptId] ? apartments[aptId].size : 0;
+            }
+
+            const total = area * pricePerSqm;
+            
+            // Форматирование с пробелами (например: 256 000)
+            document.getElementById("totalPrice").innerText = total.toLocaleString('ru-RU');
+        }
+
+        // --- Навигация ---
+        function switchTab(tabId, element) {
+            // Скрыть все секции
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            // Показать нужную
+            document.getElementById(tabId).classList.add('active');
+            
+            // Обновить кнопки навигации
+            if(element) {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                element.classList.add('active');
+            } else {
+                // Если вызвано из кнопки "Перейти к расчету"
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                let targetNav = Array.from(document.querySelectorAll('.nav-item')).find(nav => nav.getAttribute('onclick').includes(tabId));
+                if(targetNav) targetNav.classList.add('active');
+            }
+            
+            // Скролл вверх
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Модальное окно для картинок ---
+        function openModal(imgSrc) {
+            document.getElementById("imageModal").style.display = "flex";
+            document.getElementById("modalImg").src = imgSrc;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
